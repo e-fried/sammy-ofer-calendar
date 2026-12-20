@@ -35,9 +35,83 @@ class Paragraphs(HTMLParser):
             self.current = None
 
 
-def parse(html):
-    games = []
-    # Each fixture occupies one Elementor inner section with four paragraphs.
+class FixtureCards(HTMLParser):
+    """Read the new stadium's upcoming grid, not its featured or archive grids."""
+    def __init__(self):
+        super().__init__()
+        self.div_depth = 0
+        self.grid_depth = None
+        self.found_grid = False
+        self.cards = []
+        self.card = None
+        self.field = None
+        self.field_tag = None
+        self.parts = []
+
+    def handle_starttag(self, tag, attrs):
+        classes = set((dict(attrs).get('class') or '').split())
+        if tag == 'div':
+            self.div_depth += 1
+            if ('somt-grid' in classes
+                    and not classes.intersection({'is-single', 'is-archive'})):
+                if self.found_grid:
+                    raise ValueError('Multiple upcoming grids')
+                self.found_grid = True
+                self.grid_depth = self.div_depth
+        if self.grid_depth is None:
+            return
+        if tag == 'article':
+            if self.card is not None or 'somt-card' not in classes:
+                raise ValueError('Unexpected fixture card layout')
+            self.card = {'meta': []}
+        if self.card is None:
+            return
+        fields = {'somt-home': 'home', 'somt-away': 'away',
+                  'somt-subtitle': 'competition', 'somt-meta-item': 'meta'}
+        for cls, key in fields.items():
+            if cls in classes:
+                if self.field is not None:
+                    raise ValueError('Unexpected nested fixture field')
+                self.field, self.field_tag, self.parts = key, tag, []
+
+    def handle_data(self, data):
+        if self.field is not None:
+            self.parts.append(data)
+
+    def handle_endtag(self, tag):
+        if self.field is not None and tag == self.field_tag:
+            value = ' '.join(''.join(self.parts).split())
+            if self.field == 'meta':
+                self.card['meta'].append(value)
+            elif self.field in self.card:
+                raise ValueError('Duplicate fixture field')
+            else:
+                self.card[self.field] = value
+            self.field = self.field_tag = None
+        if tag == 'article' and self.card is not None:
+            self.cards.append(self.card)
+            self.card = None
+        if tag == 'div':
+            if self.div_depth == self.grid_depth:
+                if self.card is not None:
+                    raise ValueError('Incomplete fixture card')
+                self.grid_depth = None
+            self.div_depth -= 1
+
+    def rows(self):
+        if self.card is not None or self.grid_depth is not None:
+            raise ValueError('Incomplete upcoming fixture grid')
+        for card in self.cards:
+            if (not all(card.get(k) for k in ('competition', 'home', 'away'))
+                    or len(card['meta']) != 2
+                    or not re.fullmatch(r'\d{2}/\d{2}/\d{4}', card['meta'][0])
+                    or not re.fullmatch(r'\d{1,2}:\d{2}', card['meta'][1])):
+                raise ValueError('Fixture layout changed or kickoff unconfirmed; refusing a partial scrape')
+            yield card['competition'], card['home'], ' '.join(card['meta']), card['away']
+
+
+def legacy_rows(html):
+    # Keep supporting the old Elementor layout and its captured regression tests.
     for section in re.findall(r'<section\b[^>]*elementor-inner-section[^>]*>(.*?)</section>', html, re.S):
         parser = Paragraphs()
         parser.feed(section)
@@ -46,7 +120,16 @@ def parse(html):
             continue
         if len(rows) != 4:
             raise ValueError('Fixture layout changed; refusing a partial scrape')
-        competition, home, when, away = rows
+        yield rows
+
+
+def parse(html):
+    cards = FixtureCards()
+    cards.feed(html)
+    cards.close()
+    rows = cards.rows() if cards.found_grid else legacy_rows(html)
+    games = []
+    for competition, home, when, away in rows:
         date = re.search(r'\d{2}/\d{2}/\d{4}', when).group()
         time = re.search(r'\b\d{1,2}:\d{2}\b', when)
         if not time:
