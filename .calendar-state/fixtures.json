@@ -1,10 +1,14 @@
 {
   "version": 1,
-  "last_success": "2026-12-28T16:39:29.282656+00:00",
+  "last_success": "2026-12-29T15:00:08.731721+00:00",
   "fixtures": [
     {
       "uid": "36de12e96c4346dbc8ee344e4917873d@sammy-offer-reminder",
       "payload": "{\"uid\": \"36de12e96c4346dbc8ee344e4917873d@sammy-offer-reminder\", \"title\": \"\\u05de\\u05db\\u05d1\\u05d9 \\u05d7\\u05d9\\u05e4\\u05d4 \\u2013 \\u05d4\\u05e4\\u05d5\\u05e2\\u05dc \\u05e8\\u05e2\\u05e0\\u05e0\\u05d4\", \"competition\": \"\\u05d2\\u05d1\\u05d9\\u05e2 \\u05d4\\u05de\\u05d3\\u05d9\\u05e0\\u05d4 \\u05e1\\u05d9\\u05d1\\u05d5\\u05d1 \\u05d7'\", \"start\": \"2026-12-26T17:30:00+02:00\"}"
+    },
+    {
+      "uid": "41e38322ee1b1bf209297a8b807a27ef@sammy-offer-reminder",
+      "payload": "{\"uid\": \"41e38322ee1b1bf209297a8b807a27ef@sammy-offer-reminder\", \"title\": \"\\u05de\\u05db\\u05d1\\u05d9 \\u05d7\\u05d9\\u05e4\\u05d4 \\u2013 \\u05de\\u05db\\u05d1\\u05d9 \\u05e4\\\"\\u05ea\", \"competition\": \"\\u05dc\\u05d9\\u05d2\\u05ea \\u05d4\\u05e2\\u05dc \\u05de\\u05d7\\u05d6\\u05d5\\u05e8 20\", \"start\": \"2027-01-23T17:30:00+02:00\"}"
     },
     {
       "uid": "56befefef16cff33b4a40d22e0ee5d9e@sammy-offer-reminder",
@@ -31,6 +35,14 @@
       "payload": "{\"uid\": \"b32bccc3d32ad4731640ec16bc269e04@sammy-offer-reminder\", \"title\": \"\\u05de\\u05db\\u05d1\\u05d9 \\u05d7\\u05d9\\u05e4\\u05d4 \\u2013 \\u05de\\u05db\\u05d1\\u05d9 \\u05ea\\\"\\u05d0\", \"competition\": \"\\u05dc\\u05d9\\u05d2\\u05ea \\u05d4\\u05e2\\u05dc \\u05de\\u05d7\\u05d6\\u05d5\\u05e8 15\", \"start\": \"2026-12-21T20:30:00+02:00\"}"
     },
     {
+      "uid": "c41c20fc8805f4331ad0c2204f0c5a94@sammy-offer-reminder",
+      "payload": "{\"uid\": \"c41c20fc8805f4331ad0c2204f0c5a94@sammy-offer-reminder\", \"title\": \"\\u05de\\u05db\\u05d1\\u05d9 \\u05d7\\u05d9\\u05e4\\u05d4 \\u2013 \\u05d4\\u05e4\\u05d5\\u05e2\\u05dc \\u05d9\\u05e8\\u05d5\\u05e9\\u05dc\\u05d9\\u05dd\", \"competition\": \"\\u05dc\\u05d9\\u05d2\\u05ea \\u05d4\\u05e2\\u05dc \\u05de\\u05d7\\u05d6\\u05d5\\u05e8 19\", \"start\": \"2027-01-18T20:30:00+02:00\"}"
+    },
+    {
+      "uid": "d740c6f7e3e4a3deaf7f215edcbc01d6@sammy-offer-reminder",
+      "payload": "{\"uid\": \"d740c6f7e3e4a3deaf7f215edcbc01d6@sammy-offer-reminder\", \"title\": \"\\u05d4\\u05e4\\u05d5\\u05e2\\u05dc \\u05d7\\u05d9\\u05e4\\u05d4 \\u2013 \\u05d1\\u05d9\\u05ea\\\"\\u05e8 \\u05d9\\u05e8\\u05d5\\u05e9\\u05dc\\u05d9\\u05dd\", \"competition\": \"\\u05dc\\u05d9\\u05d2\\u05ea \\u05d4\\u05e2\\u05dc \\u05de\\u05d7\\u05d6\\u05d5\\u05e8 18\", \"start\": \"2027-01-10T20:00:00+02:00\"}"
+    },
+    {
       "uid": "e791aa3be60fb789331d1ba6c6154268@sammy-offer-reminder",
       "payload": "{\"uid\": \"e791aa3be60fb789331d1ba6c6154268@sammy-offer-reminder\", \"title\": \"\\u05de\\u05db\\u05d1\\u05d9 \\u05d7\\u05d9\\u05e4\\u05d4 \\u2013 \\u05d4\\u05e4\\u05d5\\u05e2\\u05dc \\u05e7\\\"\\u05e9\", \"competition\": \"\\u05dc\\u05d9\\u05d2\\u05ea \\u05d4\\u05e2\\u05dc \\u05de\\u05d7\\u05d6\\u05d5\\u05e8 17\", \"start\": \"2027-01-02T15:00:00+02:00\"}"
     },
@@ -45,6 +57,12 @@
       "fingerprint": "d8f98986d6a5c798674051727023c1b142c1b469b8c007bbef9cc9b23fee60d4",
       "sequence": 1,
       "modified": "2026-11-03T17:16:01.465526+00:00"
+    },
+    {
+      "uid": "41e38322ee1b1bf209297a8b807a27ef@sammy-offer-reminder",
+      "fingerprint": "1614879cffa9e807297ec8c6a3afff0a1404112f3f8dd5b756711e08f330a3b4",
+      "sequence": 0,
+      "modified": "2026-12-29T15:00:08.731713+00:00"
     },
     {
       "uid": "56befefef16cff33b4a40d22e0ee5d9e@sammy-offer-reminder",
@@ -81,6 +99,18 @@
       "fingerprint": "54130b4fa09804289cc04f254a62033a00c48b80755acc36bc8590615d7de2e3",
       "sequence": 1,
       "modified": "2026-11-03T17:16:01.465497+00:00"
+    },
+    {
+      "uid": "c41c20fc8805f4331ad0c2204f0c5a94@sammy-offer-reminder",
+      "fingerprint": "f3584c9a06135fe797df9911851c5138e86a0a0b204103cab13579c7d88ef9af",
+      "sequence": 0,
+      "modified": "2026-12-29T15:00:08.731688+00:00"
+    },
+    {
+      "uid": "d740c6f7e3e4a3deaf7f215edcbc01d6@sammy-offer-reminder",
+      "fingerprint": "e2343cf300d1f8b1f168cece9f736ea9223d76a226d76e9c76de54eaabb8a72c",
+      "sequence": 0,
+      "modified": "2026-12-29T15:00:08.731635+00:00"
     },
     {
       "uid": "e791aa3be60fb789331d1ba6c6154268@sammy-offer-reminder",
